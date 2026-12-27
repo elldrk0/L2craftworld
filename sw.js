@@ -1,4 +1,4 @@
-const CACHE_NAME = 'l2craftworld-v1';
+const CACHE_NAME = 'l2craftworld-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
