@@ -1,4 +1,4 @@
-const CACHE_NAME = 'l2craftworld-v7';
+const CACHE_NAME = 'l2craftworld-v8';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -26,11 +26,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for static image/audio assets, network-first for app shell/code
+  // Cache-first for static image/model/audio assets, network-first for app shell/code
   const isStaticAsset =
     url.pathname.includes('/assets/icons/') ||
     url.pathname.includes('/assets/sprites/') ||
     url.pathname.includes('/assets/backgrounds/') ||
+    url.pathname.endsWith('.glb') ||
     url.pathname.endsWith('.png') ||
     url.pathname.endsWith('.jpg');
 
