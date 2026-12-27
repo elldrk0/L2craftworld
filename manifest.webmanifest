@@ -1,0 +1,32 @@
+{
+  "name": "L2craftworld — Lineage 2 C4 2D",
+  "short_name": "L2craftworld",
+  "description": "2D RPG у стилі Lineage 2 Chronicle 4: фарм, спойл, крафт, заточка, група та ринок.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b11",
+  "theme_color": "#0d121d",
+  "lang": "uk",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
