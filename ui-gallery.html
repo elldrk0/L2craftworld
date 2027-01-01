@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L2craftworld — Галерея UI-асетів (24 прозорі PNG)</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #1b1713 0%, #0d0b09 70%);
+        color: #f0e4cc;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 24px;
+        background: linear-gradient(180deg, #251d15 0%, #14100c 100%);
+        border-bottom: 2px solid #a88248;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+      }
+      h1 {
+        margin: 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 20px;
+        letter-spacing: 0.06em;
+        color: #f2d593;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+      }
+      .subtitle {
+        font-size: 12.5px;
+        color: #b7a78a;
+        margin-top: 2px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn {
+        cursor: pointer;
+        border: 1px solid #9c7943;
+        background: linear-gradient(180deg, #35291d 0%, #1c150f 100%);
+        color: #f2dfb8;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-size: 12.5px;
+        font-weight: 600;
+        transition: border-color 0.15s, transform 0.1s;
+      }
+      .btn:hover { border-color: #e7c886; }
+      .btn.active {
+        background: linear-gradient(180deg, #7d5d30 0%, #4a3418 100%);
+        border-color: #f3d796;
+        color: #fff6df;
+      }
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 12px 24px 0;
+      }
+      main {
+        padding: 16px 24px 48px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: #14110e;
+        border: 1px solid rgba(181, 142, 82, 0.45);
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 12px;
+        background: linear-gradient(180deg, #241c14 0%, #16110c 100%);
+        border-bottom: 1px solid rgba(181, 142, 82, 0.35);
+      }
+      .card-title {
+        font-weight: 700;
+        font-size: 14px;
+        color: #f1d494;
+      }
+      .card-id {
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        color: #9f927d;
+      }
+      .stage {
+        height: 240px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        cursor: zoom-in;
+        position: relative;
+        overflow: hidden;
+      }
+      .stage img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        image-rendering: auto;
+      }
+      /* Background modes */
+      body.bg-checker .stage, body.bg-checker .lb-stage {
+        background-color: #262a33;
+        background-image:
+          linear-gradient(45deg, #363c48 25%, transparent 25%),
+          linear-gradient(-45deg, #363c48 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #363c48 75%),
+          linear-gradient(-45deg, transparent 75%, #363c48 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      }
+      body.bg-dark .stage, body.bg-dark .lb-stage {
+        background: radial-gradient(circle at center, #141a24 0%, #090c12 100%);
+      }
+      body.bg-game .stage, body.bg-game .lb-stage {
+        background: url('./assets/backgrounds/talking_island_village.jpg') center/cover no-repeat;
+      }
+      body.bg-light .stage, body.bg-light .lb-stage {
+        background: #e9ecf2;
+      }
+      .card-foot {
+        padding: 9px 12px;
+        font-size: 12px;
+        color: #c2b49d;
+        border-top: 1px solid rgba(181, 142, 82, 0.25);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .meta-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        color: #9e917a;
+      }
+      .alpha-pill {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: rgba(58, 138, 72, 0.24);
+        border: 1px solid rgba(114, 214, 130, 0.45);
+        color: #9ef0ab;
+        font-size: 10.5px;
+      }
+      .dl-link {
+        color: #e6c67e;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .dl-link:hover { text-decoration: underline; }
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(6, 5, 4, 0.9);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .lightbox.open { display: flex; }
+      .lb-box {
+        max-width: 94vw;
+        max-height: 92vh;
+        width: 1080px;
+        background: #14110e;
+        border: 2px solid #b58d50;
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .lb-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        background: #1e1710;
+        border-bottom: 1px solid #8a6938;
+      }
+      .lb-stage {
+        flex: 1;
+        min-height: 360px;
+        max-height: 76vh;
+        overflow: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    </style>
+  </head>
+  <body class="bg-checker">
+    <header>
+      <div>
+        <h1>L2CRAFTWORLD — ГАЛЕРЕЯ UI-АСЕТІВ (24 ОКРЕМІ RGBA PNG)</h1>
+        <div class="subtitle" id="summary">Завантаження маніфесту...</div>
+      </div>
+      <div class="controls">
+        <span style="font-size:12px;color:#b8a789;">Фон перевірки:</span>
+        <button class="btn active" data-bg="bg-checker">Шахівниця (Alpha)</button>
+        <button class="btn" data-bg="bg-dark">Темний HUD</button>
+        <button class="btn" data-bg="bg-game">Фон гри (Talking Island)</button>
+        <button class="btn" data-bg="bg-light">Світлий фон</button>
+      </div>
+    </header>
+
+    <div class="filter-row" id="filters">
+      <button class="btn active" data-row="all">Усі (24)</button>
+      <button class="btn" data-row="1">Ряд 1: HUD і Мінікарта (5)</button>
+      <button class="btn" data-row="2">Ряд 2: Головні вікна (4)</button>
+      <button class="btn" data-row="3">Ряд 3: Група, Клан, Хотбар, Меню (4)</button>
+      <button class="btn" data-row="4">Ряд 4: Торгівля, Пошта, Вміння, Карта, Опції (5)</button>
+      <button class="btn" data-row="5">Ряд 5: Лог, Тултіп, Ціль, Утиліти (6)</button>
+    </div>
+
+    <main id="grid"></main>
+
+    <div class="lightbox" id="lightbox">
+      <div class="lb-box">
+        <div class="lb-head">
+          <div>
+            <strong id="lbTitle" style="color:#f2d593;"></strong>
+            <span id="lbMeta" style="margin-left:10px;font-size:12px;color:#a89a82;font-family:monospace;"></span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a id="lbDownload" class="btn" download>Завантажити PNG</a>
+            <button class="btn" id="lbClose">✕ Закрити</button>
+          </div>
+        </div>
+        <div class="lb-stage"><img id="lbImg" alt="" /></div>
+      </div>
+    </div>
+
+    <script>
+      let allAssets = [];
+      let currentRow = 'all';
+
+      document.querySelectorAll('[data-bg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.body.className = btn.dataset.bg;
+          document.querySelectorAll('[data-bg]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('[data-row]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentRow = btn.dataset.row;
+          document.querySelectorAll('[data-row]').forEach((b) => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+
+      const lb = document.getElementById('lightbox');
+      const openLb = (a) => {
+        document.getElementById('lbTitle').textContent = `${a.uk} — ${a.file}`;
+        document.getElementById('lbMeta').textContent = `${a.width}×${a.height}px · RGBA · ${a.sizeKb} KB · прозорість ${a.transparentPct}%`;
+        document.getElementById('lbImg').src = a.url;
+        const dl = document.getElementById('lbDownload');
+        dl.href = a.url;
+        dl.download = a.file;
+        lb.classList.add('open');
+      };
+      document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+      function render() {
+        const grid = document.getElementById('grid');
+        const list = currentRow === 'all' ? allAssets : allAssets.filter((a) => String(a.row) === currentRow);
+        grid.innerHTML = list.map((a) => `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">${a.uk}</div>
+                <div class="card-id">${a.file}</div>
+              </div>
+              <span class="alpha-pill">RGBA ${a.transparentPct}%</span>
+            </div>
+            <div class="stage" data-id="${a.id}" title="Клікни для збільшення">
+              <img src="${a.url}" alt="${a.uk}" loading="lazy" />
+            </div>
+            <div class="card-foot">
+              <div>${a.notes}</div>
+              <div class="meta-line">
+                <span>${a.width}×${a.height} px · ${a.sizeKb} KB</span>
+                <a class="dl-link" href="${a.url}" download="${a.file}">⬇ PNG</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.stage').forEach((el) => {
+          el.addEventListener('click', () => {
+            const item = allAssets.find((x) => x.id === el.dataset.id);
+            if (item) openLb(item);
+          });
+        });
+      }
+
+      fetch('./assets/ui/manifest.json')
+        .then((r) => r.json())
+        .then((data) => {
+          allAssets = data.assets || [];
+          const totalKb = allAssets.reduce((s, a) => s + a.sizeKb, 0);
+          document.getElementById('summary').textContent =
+            `${allAssets.length} окремих чистих ігрових PNG-асетів із прозорим альфа-каналом · ${(totalKb / 1024).toFixed(2)} МБ · public/assets/ui/`;
+          render();
+        });
+    </script>
+  </body>
+</html>
